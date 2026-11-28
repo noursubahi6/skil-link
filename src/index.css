@@ -1,1 +1,95 @@
 @import "tailwindcss";
+
+/* 1. تعريف الألوان لـ Tailwind CSS v4 لتتمكني من استخدامها ككلاسات (مثل bg-primary-blue, text-accent-orange) */
+@theme {
+  --color-bg-neutral: var(--bg-neutral);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-primary-blue: var(--primary-blue);
+  --color-secondary-blue: var(--secondary-blue);
+  --color-accent-orange: var(--accent-orange);
+  --color-golden-yellow: var(--golden-yellow);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-info: var(--color-info);
+}
+
+/* 2. قيم الألوان لوضع Light (الافتراضي حسب الهوية البصرية) */
+:root {
+  /* ألوان الهوية الأساسية */
+  --bg-neutral: #F4F0E2;
+  --primary-blue: #3730AA;
+  --secondary-blue: #9FA0FF;
+  --accent-orange: #FF653F;
+  --golden-yellow: #FFC629;
+
+  /* ألوان الأسطح والبطاقات */
+  --surface: #FAF8F2;
+  --surface-elevated: #FFFFFF;
+
+  /* ألوان النصوص */
+  --text-primary: #3730AA;
+  --text-secondary: #4A4678;
+  --text-muted: #76729E;
+
+  /* ألوان الحدود */
+  --border-subtle: #E2DCC8;
+  --border-strong: #C9C1A8;
+
+  /* ألوان الحالة (Status Colors) */
+  --color-success: #1F8A5B;
+  --color-warning: #FFC629;
+  --color-error: #FF653F;
+  --color-info: #3730AA;
+}
+
+/* 3. قيم الألوان لوضع Dark */
+.dark,
+:root[data-theme="dark"] {
+  --bg-neutral: #12121D;
+  --primary-blue: #6E68FF;
+  --secondary-blue: #4B4CA8;
+  --accent-orange: #FF7A59;
+  --golden-yellow: #FFD14D;
+
+  --surface: #1C1C2B;
+  --surface-elevated: #26263A;
+
+  --text-primary: #F4F0E2;
+  --text-secondary: #B8B8D4;
+  --text-muted: #8585A6;
+
+  --border-subtle: #2E2E45;
+  --border-strong: #434363;
+
+  --color-success: #34B87E;
+  --color-warning: #FFD14D;
+  --color-error: #FF7A59;
+  --color-info: #6E68FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}

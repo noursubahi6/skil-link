@@ -2,14 +2,15 @@ import { Globe, ArrowLeft, Hourglass } from "lucide-react";
 import SectionHeader from "../../../components/common/SectionHeader";
 import Button from "../../../components/ui/Button";
 import HeroStats from "./HeroStats";
+import HeroSwapCard from "./HeroSwapCard";
 
-function HeroSection({ visualSlot }) {
+function HeroSection() {
   return (
     <section className="py-section-y bg-bg-neutral">
       <div className="skillink-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
           {/* العمود الأيمن: الترويسة + الأزرار + الإحصائيات */}
-          <div className="lg:col-span-7 flex flex-col gap-xl">
+          <div className="lg:col-span-6 xl:col-span-7 flex flex-col gap-xl">
             <SectionHeader
               align="right"
               size="hero"
@@ -29,7 +30,7 @@ function HeroSection({ visualSlot }) {
               <Button
                 to="/register"
                 size="lg"
-                className="bg-accent-orange-80 hover:bg-accent-orange shadow-sm"
+                className="bg-accent-orange text-white hover:opacity-90 shadow-sm"
               >
                 <span>ابدأ التبادل الآن مجاناً</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -38,19 +39,20 @@ function HeroSection({ visualSlot }) {
               <Button
                 to="/how-it-works"
                 size="lg"
-                className="bg-primary-blue-80 hover:bg-primary-blue shadow-sm"
+                className="bg-primary-blue text-white hover:opacity-90 shadow-sm"
               >
                 <Hourglass className="w-4 h-4" />
                 <span>كيف يعمل بنك الساعات؟</span>
               </Button>
             </SectionHeader>
 
-            {/* مكون بطاقات الإحصائيات */}
             <HeroStats />
           </div>
 
-          {/* العمود الأيسر: مكان بطاقة التبادل التفاعلية */}
-          <div className="lg:col-span-5">{visualSlot}</div>
+          {/* العمود الأيسر: بطاقة التبادل التفاعلية */}
+          <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
+            <HeroSwapCard />
+          </div>
         </div>
       </div>
     </section>

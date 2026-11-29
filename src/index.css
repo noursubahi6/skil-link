@@ -6,10 +6,17 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
 
+  /* ألوان الهوية الأساسية */
   --color-primary-blue: var(--primary-blue);
   --color-secondary-blue: var(--secondary-blue);
   --color-accent-orange: var(--accent-orange);
   --color-golden-yellow: var(--golden-yellow);
+
+  /* ألوان الهوية الأساسية بشفافية 80% */
+  --color-primary-blue-80: var(--primary-blue-80);
+  --color-secondary-blue-80: var(--secondary-blue-80);
+  --color-accent-orange-80: var(--accent-orange-80);
+  --color-golden-yellow-80: var(--golden-yellow-80);
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -32,6 +39,12 @@
   --secondary-blue: #9FA0FF;
   --accent-orange: #FF653F;
   --golden-yellow: #FFC629;
+
+  /* ألوان الهوية الأساسية بشفافية 80% (CC في نظام Hex تعادل 80%) */
+  --primary-blue-80: #3730AACC;
+  --secondary-blue-80: #9FA0FFCC;
+  --accent-orange-80: #FF653FCC;
+  --golden-yellow-80: #FFC629CC;
 
   /* ألوان الأسطح والبطاقات */
   --surface: #FAF8F2;
@@ -61,6 +74,12 @@
   --secondary-blue: #4B4CA8;
   --accent-orange: #FF7A59;
   --golden-yellow: #FFD14D;
+
+  /* ألوان الهوية الأساسية بشفافية 80% لوضع Dark */
+  --primary-blue-80: #6E68FFCC;
+  --secondary-blue-80: #4B4CA8CC;
+  --accent-orange-80: #FF7A59CC;
+  --golden-yellow-80: #FFD14DCC;
 
   --surface: #1C1C2B;
   --surface-elevated: #26263A;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Button from "../../ui/Button";
 
 export default function HeaderActions({ onNavigate, fullWidth = false }) {
   const [hoveredAction, setHoveredAction] = useState(null);
@@ -11,9 +11,6 @@ export default function HeaderActions({ onNavigate, fullWidth = false }) {
 
     return {
       backgroundColor: bgColor,
-      color: "#FFFFFF",
-      paddingInline: "var(--space-lg)",
-      paddingBlock: "var(--space-sm)",
       opacity: isPressed ? 0.92 : isHovered ? 0.95 : 1,
       transform: isPressed
         ? "translateY(0px) scale(0.985)"
@@ -32,8 +29,9 @@ export default function HeaderActions({ onNavigate, fullWidth = false }) {
       }`}
       style={{ gap: "var(--space-md)" }}
     >
-      <Link
+      <Button
         to="/login"
+        size="md"
         onClick={onNavigate}
         onMouseEnter={() => setHoveredAction("login")}
         onMouseLeave={() => {
@@ -42,16 +40,15 @@ export default function HeaderActions({ onNavigate, fullWidth = false }) {
         }}
         onMouseDown={() => setPressedAction("login")}
         onMouseUp={() => setPressedAction(null)}
-        className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold ${
-          fullWidth ? "flex-1" : ""
-        }`}
+        className={`whitespace-nowrap ${fullWidth ? "flex-1" : ""}`}
         style={getButtonStyle("login", "var(--golden-yellow)")}
       >
         تسجيل الدخول
-      </Link>
+      </Button>
 
-      <Link
+      <Button
         to="/register"
+        size="md"
         onClick={onNavigate}
         onMouseEnter={() => setHoveredAction("register")}
         onMouseLeave={() => {
@@ -60,13 +57,11 @@ export default function HeaderActions({ onNavigate, fullWidth = false }) {
         }}
         onMouseDown={() => setPressedAction("register")}
         onMouseUp={() => setPressedAction(null)}
-        className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold ${
-          fullWidth ? "flex-1" : ""
-        }`}
+        className={`whitespace-nowrap ${fullWidth ? "flex-1" : ""}`}
         style={getButtonStyle("register", "var(--accent-orange)")}
       >
         إنشاء حساب
-      </Link>
+      </Button>
     </div>
   );
 }

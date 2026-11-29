@@ -215,6 +215,7 @@ body {
   padding-inline: var(--container-padding-x);
 }
 }
+<<<<<<< HEAD
 @font-face {
   font-family: 'Firjar';
   src: url('/fonts/firjar/Firjar-Bold.ttf') format('truetype');
@@ -222,3 +223,5 @@ body {
   font-style: normal;
   font-display: swap;
 }
+=======
+>>>>>>> origin/header

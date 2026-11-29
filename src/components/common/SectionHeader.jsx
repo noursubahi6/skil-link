@@ -61,11 +61,11 @@ function SectionHeader({
         </h2>
       )}
 
-      {/* الوصف بخط Cairo (font-sans) وحجم 18px */}
+      {/* الوصف: خط Cairo (font-sans)، وزن 400 (font-normal)، حجم 18px، ارتفاع سطر 100% (leading-none)، لون #4B4E6D (text-text-secondary) */}
       {description && (
         <p
-          className={`font-sans text-base sm:text-[18px] font-normal text-text-secondary leading-relaxed m-0 ${
-            isRight ? "max-w-2xl" : "max-w-3xl"
+          className={`font-sans text-[18px] font-normal  tracking-normal text-text-secondary m-0 ${
+            isRight ? "max-w-[668px]" : "max-w-3xl"
           }`}
         >
           {description}
@@ -86,4 +86,4 @@ function SectionHeader({
   );
 }
 
-export default SectionHeader;   
+export default SectionHeader;

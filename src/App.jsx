@@ -1,11 +1,7 @@
-<<<<<<< HEAD
-import './App.css'
-=======
 import { useEffect } from "react";
 import "./App.css";
 import AppRoute from "./route/AppRoute";
 import { useThemeStore } from "./store/useThemeStore";
->>>>>>> origin/header
 
 export default function App() {
   const initTheme = useThemeStore((state) => state.initTheme);
@@ -17,16 +13,7 @@ export default function App() {
   }, [initTheme]);
 
   return (
-<<<<<<< HEAD
 
-  <>
-
-  </>
-  )
-}
-
-export default App
-=======
     <div
       dir="rtl"
       className="min-h-screen"
@@ -39,4 +26,4 @@ export default App
     </div>
   );
 }
->>>>>>> origin/header
+

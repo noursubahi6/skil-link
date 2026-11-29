@@ -64,7 +64,7 @@
 
   /* ألوان النصوص */
   --text-primary: #3730AA;
-  --text-secondary: #4A4678;
+  --text-secondary: #4B4E6D;
   --text-muted: #76729E;
 
   /* ألوان الحدود */
@@ -90,6 +90,10 @@
   --container-max-width: 1280px;   /* العرض الأقصى الافتراضي للابتوب */
   --section-padding-y: 2.5rem;     /* 40px على الموبايل */
   --card-padding: 1.25rem;         /* 20px على الموبايل */
+/* ألوان النصوص */
+  --text-primary: #3730AA;
+  --text-secondary: #4B4E6D;
+  --text-muted: #76729E;
 }
 
 /* شاشات التابلت والابتوب الصغيرة (من 640px فأعلى) */
@@ -215,13 +219,3 @@ body {
   padding-inline: var(--container-padding-x);
 }
 }
-<<<<<<< HEAD
-@font-face {
-  font-family: 'Firjar';
-  src: url('/fonts/firjar/Firjar-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-=======
->>>>>>> origin/header

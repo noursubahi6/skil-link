@@ -13,7 +13,7 @@ export default function HeaderLogo({ onClick }) {
         src={skillinkLogo}
         alt="شعار منصة مهارة بمهارة SKILLINK"
         className="w-auto object-contain"
-        style={{ height: "var(--space-2xl)" }}
+        style={{ height: "var(--spacing-3xl)" }}
       />
     </Link>
   );

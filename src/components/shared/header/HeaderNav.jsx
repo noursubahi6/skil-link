@@ -30,12 +30,8 @@ export default function HeaderNav() {
             to={item.to}
             end={item.to === "/"}
             onMouseEnter={() => setHoveredPath(item.to)}
-            onMouseLeave={() => {
-              setHoveredPath(null);
-              setPressedPath(null);
-            }}
+            onMouseLeave={() => setHoveredPath(null)}
             onMouseDown={() => setPressedPath(item.to)}
-            onMouseUp={() => setPressedPath(null)}
             className="relative whitespace-nowrap text-sm"
             style={({ isActive }) => {
               const highlighted = isActive || isHovered || isPressed;
@@ -45,27 +41,29 @@ export default function HeaderNav() {
                   : "var(--text-secondary)",
                 fontWeight: isActive ? 700 : isHovered ? 600 : 500,
                 paddingBlock: "var(--space-xs)",
-                transform: isPressed ? "scale(0.98)" : "scale(1)",
+                transform: isPressed ? "scale(0.985)" : "scale(1)",
                 transition:
-                  "color 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  "color 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
               };
             }}
           >
             {({ isActive }) => {
-              const showUnderline = isActive || isHovered;
+              const showUnderline = isActive || isPressed;
               return (
                 <>
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className="absolute right-0 left-0 bottom-0 rounded-full origin-right"
+                    className="absolute right-0 left-0 rounded-full origin-right"
                     style={{
-                      height: "2px",
+                      bottom: 0,
+                      height: "calc(var(--space-xs) * 0.5)",
+                      marginTop: "var(--space-xs)",
                       backgroundColor: "var(--primary-blue)",
                       opacity: showUnderline ? 1 : 0,
                       transform: showUnderline ? "scaleX(1)" : "scaleX(0)",
                       transition:
-                        "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out",
+                        "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out",
                     }}
                   />
                 </>

@@ -48,12 +48,8 @@ export default function HeaderMobileMenu({ isOpen, onClose }) {
                 end={item.to === "/"}
                 onClick={onClose}
                 onMouseEnter={() => setHoveredPath(item.to)}
-                onMouseLeave={() => {
-                  setHoveredPath(null);
-                  setPressedPath(null);
-                }}
+                onMouseLeave={() => setHoveredPath(null)}
                 onMouseDown={() => setPressedPath(item.to)}
-                onMouseUp={() => setPressedPath(null)}
                 className="relative rounded-lg text-sm"
                 style={({ isActive }) => {
                   const highlighted = isActive || isHovered || isPressed;
@@ -71,12 +67,12 @@ export default function HeaderMobileMenu({ isOpen, onClose }) {
                     paddingBlock: "var(--space-sm)",
                     transform: isPressed ? "scale(0.99)" : "scale(1)",
                     transition:
-                      "color 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      "color 250ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
                   };
                 }}
               >
                 {({ isActive }) => {
-                  const showUnderline = isActive || isHovered;
+                  const showUnderline = isActive || isPressed;
                   return (
                     <span className="relative inline-block">
                       <span>{item.label}</span>
@@ -84,13 +80,13 @@ export default function HeaderMobileMenu({ isOpen, onClose }) {
                         aria-hidden="true"
                         className="block rounded-full origin-right"
                         style={{
-                          height: "2px",
+                          height: "calc(var(--space-xs) * 0.5)",
                           marginTop: "var(--space-xs)",
                           backgroundColor: "var(--primary-blue)",
                           opacity: showUnderline ? 1 : 0,
                           transform: showUnderline ? "scaleX(1)" : "scaleX(0)",
                           transition:
-                            "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out",
+                            "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out",
                         }}
                       />
                     </span>

@@ -1,29 +1,43 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../../ui/Button";
 
 export default function HeaderActions({ onNavigate, fullWidth = false }) {
   const [hoveredAction, setHoveredAction] = useState(null);
-  const [pressedAction, setPressedAction] = useState(null);
+  const [activeAction, setActiveAction] = useState(null);
 
-  const getButtonStyle = (key, bgColor) => {
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!event.target.closest("[data-header-actions]")) {
+        setActiveAction(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    return () => document.removeEventListener("pointerdown", handleOutsideClick);
+  }, []);
+
+  const getButtonStyle = (key, idleBgColor, activeBgColor) => {
     const isHovered = hoveredAction === key;
-    const isPressed = pressedAction === key;
+    const isSelected = activeAction === key;
 
     return {
-      backgroundColor: bgColor,
-      opacity: isPressed ? 0.92 : isHovered ? 0.95 : 1,
-      transform: isPressed
-        ? "translateY(0px) scale(0.985)"
+      backgroundColor: isSelected ? activeBgColor : idleBgColor,
+      boxShadow: isHovered
+        ? "0 var(--space-sm) var(--space-md) rgba(0, 0, 0, 0.14)"
+        : "0 var(--space-xs) var(--space-sm) rgba(0, 0, 0, 0.06)",
+      transform: isSelected
+        ? "translateY(-1px) scale(0.985)"
         : isHovered
-        ? "translateY(-1px) scale(1)"
+        ? "translateY(-3px) scale(1)"
         : "translateY(0px) scale(1)",
       transition:
-        "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out",
+        "background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1)",
     };
   };
 
   return (
     <div
+      data-header-actions="true"
       className={`items-center shrink-0 ${
         fullWidth ? "flex sm:hidden" : "hidden sm:flex"
       }`}
@@ -31,34 +45,38 @@ export default function HeaderActions({ onNavigate, fullWidth = false }) {
     >
       <Button
         to="/login"
-        size="md"
-        onClick={onNavigate}
-        onMouseEnter={() => setHoveredAction("login")}
-        onMouseLeave={() => {
-          setHoveredAction(null);
-          setPressedAction(null);
+        size="sm"
+        onClick={(e) => {
+          setActiveAction("login");
+          onNavigate?.(e);
         }}
-        onMouseDown={() => setPressedAction("login")}
-        onMouseUp={() => setPressedAction(null)}
+        onMouseEnter={() => setHoveredAction("login")}
+        onMouseLeave={() => setHoveredAction(null)}
         className={`whitespace-nowrap ${fullWidth ? "flex-1" : ""}`}
-        style={getButtonStyle("login", "var(--golden-yellow)")}
+        style={getButtonStyle(
+          "login",
+          "var(--golden-yellow-80, #FFC629CC)",
+          "var(--golden-yellow, #FFC629)"
+        )}
       >
         تسجيل الدخول
       </Button>
 
       <Button
         to="/register"
-        size="md"
-        onClick={onNavigate}
-        onMouseEnter={() => setHoveredAction("register")}
-        onMouseLeave={() => {
-          setHoveredAction(null);
-          setPressedAction(null);
+        size="sm"
+        onClick={(e) => {
+          setActiveAction("register");
+          onNavigate?.(e);
         }}
-        onMouseDown={() => setPressedAction("register")}
-        onMouseUp={() => setPressedAction(null)}
+        onMouseEnter={() => setHoveredAction("register")}
+        onMouseLeave={() => setHoveredAction(null)}
         className={`whitespace-nowrap ${fullWidth ? "flex-1" : ""}`}
-        style={getButtonStyle("register", "var(--accent-orange)")}
+        style={getButtonStyle(
+          "register",
+          "var(--accent-orange-80, #FF653FCC)",
+          "var(--accent-orange, #FF653F)"
+        )}
       >
         إنشاء حساب
       </Button>

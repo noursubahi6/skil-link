@@ -1,10 +1,13 @@
+import HeroSection from "./components/HeroSection";
+import HoursBankSection from "./components/HoursBankSection";
 
 function HomePage() {
   return (
-    <div>
-
-    </div>
-  )
+    <main>
+      <HeroSection />
+      <HoursBankSection />
+    </main>
+  );
 }
 
-export default HomePage
+export default HomePage;
